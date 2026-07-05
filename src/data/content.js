@@ -13,8 +13,8 @@ export const PORTFOLIO_CATEGORIES = [
   { id: 'group', label: '合照' },
 ]
 
-const img = (name) => `./images/${name}`
-const relImg = (name) => `./images/relations/${name}`
+const img = (name) => `/zhangzhang-space/images/${name}`
+const relImg = (name) => `/zhangzhang-space/images/relations/${name}`
 
 export const TIMELINE_EVENTS = [
   { year: '464年（0岁）', event: '玛露西尔出生' },
