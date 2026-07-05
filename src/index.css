@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.pixel-snow-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.pixel-snow-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-white font-serif text-ink-green antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    @apply bg-soft-orange/50 text-ink-green;
+  }
+}
+
+@layer components {
+  .parchment-card {
+    @apply relative overflow-hidden rounded-3xl border border-warm-brown/15 bg-parchment shadow-[0_10px_40px_rgba(161,136,127,0.08)];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .parchment-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-3xl;
+    box-shadow: inset 0 0 100px rgba(245, 213, 160, 0.06);
+  }
+
+  .hand-drawn-border {
+    border-image: repeating-linear-gradient(
+        90deg,
+        #a1887f 0,
+        #a1887f 8px,
+        transparent 8px,
+        transparent 12px
+      )
+      1;
+  }
+
+  .section-title {
+    @apply font-hand text-4xl text-warm-brown tracking-wide md:text-5xl lg:text-6xl;
+  }
+
+  .candle-glow {
+    text-shadow: 0 0 24px rgba(240, 198, 116, 0.35), 0 0 48px rgba(230, 201, 140, 0.2);
+  }
+}
